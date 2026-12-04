@@ -1,0 +1,104 @@
+# Retail Client Configuration
+# Different matching keys for retail transaction reconciliation
+
+client:
+  name: "Retail Chain Client"
+  id: "client_retail_001"
+  description: "Point of sale transaction reconciliation"
+  version: "1.0.0"
+
+# Retail-specific matching keys
+matching_keys:
+  # Primary key: Store + Terminal + Receipt combination
+  - field_group: "receipt_number"
+    source1_field: "receipt_no"
+    source2_field: "receipt_number"
+    source3_field: "receipt_id"
+    match_type: "exact"
+    is_primary: true
+    description: "Receipt number"
+  
+  - field_group: "store_id"
+    source1_field: "store"
+    source2_field: "store_id"
+    source3_field: "location_id"
+    match_type: "exact"
+    is_primary: true
+    description: "Store identifier"
+  
+  - field_group: "terminal_id"
+    source1_field: "terminal"
+    source2_field: "pos_terminal"
+    source3_field: "terminal_number"
+    match_type: "exact"
+    is_primary: true
+    description: "POS terminal identifier"
+
+comparison_fields:
+  - field_group: "total_amount"
+    source1_field: "total"
+    source2_field: "sale_amount"
+    source3_field: "total_sale"
+    match_type: "numeric"
+    tolerance: 0.01
+    description: "Total sale amount"
+    severity: "critical"
+  
+  - field_group: "item_count"
+    source1_field: "items"
+    source2_field: "item_count"
+    source3_field: "num_items"
+    match_type: "numeric"
+    tolerance: 0
+    description: "Number of items"
+    severity: "high"
+  
+  - field_group: "payment_method"
+    source1_field: "payment_type"
+    source2_field: "payment_method"
+    source3_field: "pay_method"
+    match_type: "categorical"
+    description: "Payment method"
+    severity: "medium"
+
+matching_strategy:
+  strategy_mode: "composite"  # All keys must match
+  min_confidence_score: 0.95
+  allow_partial_matches: false
+
+business_rules:
+  - name: "void_transaction_check"
+    description: "Flag voided transactions"
+    type: "validation"
+    enabled: true
+    condition: "status == 'void'"
+    severity: "high"
+    category: "fraud_prevention"
+    auto_resolve: false
+    notification_required: true
+
+data_sources:
+  source1:
+    name: "POS System"
+    type: "database"
+    enabled: true
+    priority: 1
+    
+  source2:
+    name: "Payment Processor"
+    type: "api"
+    enabled: true
+    priority: 2
+    
+  source3:
+    name: "Inventory System"
+    type: "database"
+    enabled: true
+    priority: 3
+
+execution:
+  batch_size: 5000
+  max_workers: 6
+  timeout_minutes: 60
+
+# Made with Bob

@@ -1,0 +1,33 @@
+File 1
+
+expense_id	
+employee_email	
+expense_date	
+amount	
+category	
+department	
+notes
+
+
+File 2 
+
+claim_ref	
+staff_email	
+claim_date	
+claim_amount	
+expense_type	
+dept	
+description
+
+
+File 3
+
+voucher_id	
+user_email	
+voucher_date	
+approved_amount	
+cost_type	
+business_unit	
+remarks
+
+

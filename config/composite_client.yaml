@@ -1,0 +1,119 @@
+# Composite Client Reconciliation Configuration
+# Matches records ONLY via composite key (txn_date + amount).
+# No primary or secondary single-field keys exist in this dataset —
+# each source uses its own internal reference IDs with no overlap.
+#
+# Strategy: composite
+#   _extract_key_values goes directly to the composite key.
+#   Primary and secondary key lookups are skipped entirely.
+
+client:
+  name: "Composite Key Client"
+  id: "composite_client_001"
+  description: "Three-way reconciliation using composite key (date + amount) exclusively"
+  version: "1.0.0"
+
+# MATCHING KEYS — composite key only (no primary/secondary)
+matching_keys:
+  - field_group: "composite_date_amount"
+    source1_field: "txn_ref"          # placeholder — composite uses field list below
+    source2_field: "gateway_ref"
+    source3_field: "ledger_ref"
+    match_type: "exact"
+    is_primary: false
+    description: "Composite key: transaction_date + amount joined with |"
+    composite_key_fields:
+      - source1_field: "txn_date"
+        source2_field: "payment_date"
+        source3_field: "entry_date"
+      - source1_field: "amount"
+        source2_field: "payment_amount"
+        source3_field: "entry_amount"
+
+# COMPARISON FIELDS
+comparison_fields:
+  - field_group: "amount"
+    source1_field: "amount"
+    source2_field: "payment_amount"
+    source3_field: "entry_amount"
+    match_type: "numeric"
+    tolerance: 0.01
+    description: "Transaction amount"
+    severity: "critical"
+
+  - field_group: "transaction_date"
+    source1_field: "txn_date"
+    source2_field: "payment_date"
+    source3_field: "entry_date"
+    match_type: "date"
+    description: "Transaction date"
+    severity: "high"
+
+  - field_group: "status"
+    source1_field: "status"
+    source2_field: "payment_status"
+    source3_field: "entry_status"
+    match_type: "categorical"
+    description: "Transaction status"
+    severity: "medium"
+
+  - field_group: "merchant_name"
+    source1_field: "merchant"
+    source2_field: "vendor_name"
+    source3_field: "payee"
+    match_type: "fuzzy"
+    similarity_threshold: 0.75
+    description: "Merchant / vendor name"
+    severity: "low"
+
+# MATCHING STRATEGY — composite mode: skip primary/secondary, go straight to composite key
+matching_strategy:
+  strategy_mode: "composite"
+  min_confidence_score: 0.85
+  allow_partial_matches: false
+
+  fuzzy_matching:
+    algorithm: "levenshtein"
+    case_sensitive: false
+    ignore_whitespace: true
+    ignore_special_chars: true
+
+# DATA SOURCES
+data_sources:
+  source1:
+    name: "Internal Payment System"
+    type: "file"
+    file_path: "test_data/composite_source1.csv"
+    enabled: true
+    priority: 1
+
+  source2:
+    name: "Payment Gateway"
+    type: "file"
+    file_path: "test_data/composite_source2.csv"
+    enabled: true
+    priority: 2
+
+  source3:
+    name: "General Ledger"
+    type: "file"
+    file_path: "test_data/composite_source3.csv"
+    enabled: true
+    priority: 3
+
+# EXECUTION SETTINGS
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 120
+  retry_on_failure: true
+  max_retries: 3
+
+# NOTIFICATIONS
+notifications:
+  enabled: true
+  channels:
+    - email
+  thresholds:
+    critical_discrepancies: 5
+    match_rate_below: 0.95

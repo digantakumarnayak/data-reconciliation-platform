@@ -1,0 +1,105 @@
+# Case A — Implicit Key Reconciliation
+#
+# SCENARIO: Two sources hold the same logical records but use completely
+#           different column names. There is no shared key name, but the
+#           data is still linkable because the same transaction ID appears
+#           in both files under different column headers.
+#
+# Source 1 (Transactions):  txn_id | txn_date | amount | status | account_id
+# Source 2 (Payments):  reference_number | payment_date | paid_amount | payment_state | client_account
+#
+# MATCHING LOGIC: txn_id (source1) ↔ reference_number (source2)
+#   — Same values, completely different column names.
+#   — The engine maps them via field_group as the logical bridge.
+#
+# HOW IT WORKS:
+#   The engine doesn't care that the columns have different names.
+#   matching_keys defines the LOGICAL mapping:
+#     source1_field: "txn_id"          ← name in source1 CSV
+#     source2_field: "reference_number" ← name in source2 CSV
+#   The engine reads both columns and treats them as the same identifier.
+#
+# Run:
+#   python backend/scripts/run_reconciliation.py config/case_a_implicit_key.yaml
+
+client:
+  name: "Case A - Implicit Key Client"
+  id: "case_a_001"
+  description: >
+    Reconcile transactions vs payments where columns have different names
+    but represent the same logical data. No shared column name exists,
+    yet records are still uniquely identified via field_group mapping.
+  version: "1.0.0"
+
+matching_keys:
+  # txn_id in source1 == reference_number in source2 — same values, different names
+  - field_group: "transaction_id"
+    source1_field: "txn_id"
+    source2_field: "reference_number"
+    match_type: "exact"
+    is_primary: true
+    description: >
+      Transaction identifier. Column name differs between sources
+      (txn_id vs reference_number) but contains identical values.
+
+comparison_fields:
+  - field_group: "amount"
+    source1_field: "amount"
+    source2_field: "paid_amount"
+    match_type: "numeric"
+    tolerance: 0.01
+    description: "Payment amount — 'amount' in source1, 'paid_amount' in source2"
+    severity: "critical"
+
+  - field_group: "date"
+    source1_field: "txn_date"
+    source2_field: "payment_date"
+    match_type: "date"
+    description: "Transaction date — 'txn_date' in source1, 'payment_date' in source2"
+    severity: "medium"
+
+  - field_group: "status"
+    source1_field: "status"
+    source2_field: "payment_state"
+    match_type: "categorical"
+    description: >
+      Status field — different column name AND different value vocabulary
+      (completed/pending/failed vs SUCCESS/PENDING/FAILED). Engine compares as-is;
+      discrepancies will be flagged.
+    severity: "low"
+
+  - field_group: "account"
+    source1_field: "account_id"
+    source2_field: "client_account"
+    match_type: "exact"
+    description: "Account number — 'account_id' in source1, 'client_account' in source2"
+    severity: "high"
+
+matching_strategy:
+  strategy_mode: "hierarchical"
+  min_confidence_score: 0.95
+  allow_partial_matches: false
+
+data_sources:
+  source1:
+    name: "Core Banking Transactions"
+    type: "file"
+    file_path: "test_data/case_a_transactions.csv"
+    enabled: true
+    priority: 1
+
+  source2:
+    name: "Payment Gateway Records"
+    type: "file"
+    file_path: "test_data/case_a_payments.csv"
+    enabled: true
+    priority: 2
+
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 30
+  retry_on_failure: true
+  max_retries: 3
+
+# Made with Bob

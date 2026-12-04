@@ -1,0 +1,63 @@
+# Auto-Discovery Client Configuration
+#
+# This is the MINIMAL config a new client needs to provide.
+# There are NO matching_keys and NO comparison_fields defined here.
+#
+# When run with an LLM enabled, the SchemaDiscoveryAgent will:
+#   1. Sample column headers and a few rows from each source file
+#   2. Ask the LLM to identify which columns are the same logical field
+#   3. Recommend match types, tolerances, and thresholds for each field
+#   4. Choose the best matching strategy (hierarchical / composite / fuzzy)
+#   5. Run the full reconciliation with the discovered config
+#   6. Save the discovered config as config/auto_discover_client_discovered.yaml
+#      so you can review it and reuse it next time without the LLM
+#
+# How to run:
+#   set LLM_PROVIDER=ollama
+#   python backend/scripts/run_reconciliation.py config/auto_discover_client.yaml
+#
+# After the first run, use the saved discovered config directly:
+#   python backend/scripts/run_reconciliation.py config/auto_discover_client_discovered.yaml
+
+client:
+  name: "Auto Discovery Client"
+  id: "auto_discover_001"
+  description: "LLM-driven schema discovery — no manual field mapping required"
+  version: "1.0.0"
+
+# No matching_keys here — LLM will discover them
+# No comparison_fields here — LLM will discover them
+
+matching_strategy:
+  auto_discover: true            # ← triggers SchemaDiscoveryAgent
+  strategy_mode: "hierarchical"  # fallback hint if LLM cannot determine strategy
+  min_confidence_score: 0.80
+
+data_sources:
+  source1:
+    name: "Core Banking System"
+    type: "file"
+    file_path: "test_data/source1.csv"
+    enabled: true
+    priority: 1
+
+  source2:
+    name: "Payment Gateway"
+    type: "file"
+    file_path: "test_data/source2.csv"
+    enabled: true
+    priority: 2
+
+  source3:
+    name: "Accounting System"
+    type: "file"
+    file_path: "test_data/source3.csv"
+    enabled: true
+    priority: 3
+
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 120
+  retry_on_failure: true
+  max_retries: 3

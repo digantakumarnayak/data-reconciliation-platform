@@ -1,0 +1,171 @@
+# Client-Specific Reconciliation Configuration
+# This file defines how matching keys and field mappings work for a specific client/process
+
+client:
+  name: "Example Financial Services Client"
+  id: "client_001"
+  description: "Transaction reconciliation for financial services"
+  version: "1.0.0"
+
+# Define which fields act as matching keys across the three sources
+# These keys are used to identify the same record across different systems
+matching_keys:
+  # Primary matching strategy - exact match on transaction ID
+  - field_group: "transaction_id"
+    source1_field: "txn_id"
+    source2_field: "transaction_id"
+    source3_field: "trans_id"
+    match_type: "exact"
+    is_primary: true
+    description: "Unique transaction identifier"
+  
+  # Secondary matching strategy - composite key
+  - field_group: "customer_reference"
+    source1_field: "cust_ref"
+    source2_field: "customer_reference"
+    source3_field: "customer_ref_number"
+    match_type: "fuzzy"
+    similarity_threshold: 0.90
+    is_primary: false
+    description: "Customer reference number"
+  
+  # Tertiary matching - date + amount combination
+  - field_group: "transaction_date"
+    source1_field: "txn_date"
+    source2_field: "transaction_date"
+    source3_field: "trans_date"
+    match_type: "date"
+    is_primary: false
+    description: "Transaction date for composite matching"
+
+# Define fields to compare once records are matched
+comparison_fields:
+  - field_group: "amount"
+    source1_field: "amount"
+    source2_field: "transaction_amount"
+    source3_field: "amt"
+    match_type: "numeric"
+    tolerance: 0.01
+    description: "Transaction amount"
+    severity: "critical"
+  
+  - field_group: "currency"
+    source1_field: "currency_code"
+    source2_field: "currency"
+    source3_field: "curr"
+    match_type: "categorical"
+    description: "Currency code"
+    severity: "high"
+  
+  - field_group: "status"
+    source1_field: "status"
+    source2_field: "transaction_status"
+    source3_field: "status_code"
+    match_type: "categorical"
+    description: "Transaction status"
+    severity: "medium"
+  
+  - field_group: "merchant_name"
+    source1_field: "merchant"
+    source2_field: "merchant_name"
+    source3_field: "merchant_desc"
+    match_type: "fuzzy"
+    similarity_threshold: 0.85
+    description: "Merchant name"
+    severity: "low"
+
+# Matching strategy configuration
+matching_strategy:
+  # How to handle multiple matching strategies
+  strategy_mode: "hierarchical"  # Options: hierarchical, composite, weighted
+  
+  # For hierarchical: try primary first, then secondary, etc.
+  # For composite: all keys must match
+  # For weighted: calculate weighted score across all keys
+  
+  # Minimum confidence score to consider a match
+  min_confidence_score: 0.85
+  
+  # Allow partial matches (when not all sources have the record)
+  allow_partial_matches: false
+  
+  # Fuzzy matching configuration
+  fuzzy_matching:
+    algorithm: "levenshtein"  # Options: levenshtein, jaro_winkler, soundex
+    case_sensitive: false
+    ignore_whitespace: true
+    ignore_special_chars: true
+
+# Business rules specific to this client
+business_rules:
+  - name: "amount_threshold_check"
+    description: "Flag transactions above threshold"
+    type: "validation"
+    enabled: true
+    condition: "amount > 10000"
+    severity: "high"
+    category: "compliance"
+    auto_resolve: false
+    notification_required: true
+  
+  - name: "currency_consistency"
+    description: "Ensure currency matches across sources"
+    type: "consistency"
+    enabled: true
+    condition: "currency_source1 == currency_source2 == currency_source3"
+    severity: "critical"
+    category: "data_quality"
+    auto_resolve: false
+    notification_required: true
+  
+  - name: "status_reconciliation"
+    description: "Auto-resolve status mismatches for completed transactions"
+    type: "resolution"
+    enabled: true
+    condition: "status in ['completed', 'settled', 'processed']"
+    severity: "low"
+    category: "operational"
+    auto_resolve: true
+    resolution_logic: "use_most_recent_status"
+    notification_required: false
+
+# Data source configurations
+data_sources:
+  source1:
+    name: "Core Banking System"
+    type: "database"
+    enabled: true
+    priority: 1  # Highest priority for conflict resolution
+    
+  source2:
+    name: "Payment Gateway"
+    type: "api"
+    enabled: true
+    priority: 2
+    
+  source3:
+    name: "Accounting System"
+    type: "database"
+    enabled: true
+    priority: 3
+
+# Execution settings
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 120
+  retry_on_failure: true
+  max_retries: 3
+
+# Notification settings
+notifications:
+  enabled: true
+  channels:
+    - email
+    - slack
+  thresholds:
+    critical_discrepancies: 10
+    high_discrepancies: 50
+    match_rate_below: 0.95
+
+# Made with Bob

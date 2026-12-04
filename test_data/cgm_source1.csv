@@ -1,0 +1,21 @@
+order_id,order_date,sku,product_name,quantity,unit_price,total_value,currency,market,channel,status,customer_id,notes
+CGM-ORD-001,2026-07-01,SKU-COLA-500ML,Coca-Cola 500ml,1200,0.85,1020.00,USD,US,Modern Trade,confirmed,CUST-US-001,Promotional order Q3
+CGM-ORD-002,2026-07-01,SKU-JUICE-1L,Tropicana OJ 1L,800,2.10,1680.00,USD,US,E-Commerce,confirmed,CUST-US-002,Summer campaign
+CGM-ORD-003,2026-07-02,SKU-SNACK-CHIPS,Lays Classic 150g,3000,1.25,3750.00,USD,CA,Modern Trade,confirmed,CUST-CA-001,Regular replenishment
+CGM-ORD-004,2026-07-02,SKU-WATER-500ML,Evian 500ml,2500,0.65,1625.00,EUR,FR,Wholesale,confirmed,CUST-FR-001,Monthly bulk order
+CGM-ORD-005,2026-07-03,SKU-COFFEE-250G,Nescafe Gold 250g,600,7.50,4500.00,GBP,UK,Modern Trade,confirmed,CUST-UK-001,
+CGM-ORD-006,2026-07-03,SKU-COLA-500ML,Coca-Cola 500ml,900,0.85,765.00,USD,MX,Traditional Trade,pending,CUST-MX-001,Awaiting credit approval
+CGM-ORD-007,2026-07-04,SKU-CEREAL-400G,Kellogg Cornflakes 400g,450,3.20,1440.00,USD,US,Modern Trade,confirmed,CUST-US-003,
+CGM-ORD-008,2026-07-04,SKU-SOAP-100G,Dove Bar Soap 100g,2000,0.95,1900.00,USD,US,Wholesale,confirmed,CUST-US-004,Hygiene category push
+CGM-ORD-009,2026-07-05,SKU-SHAMPOO-400ML,Head & Shoulders 400ml,750,5.80,4350.00,EUR,DE,Modern Trade,confirmed,CUST-DE-001,
+CGM-ORD-010,2026-07-05,SKU-JUICE-1L,Tropicana OJ 1L,1100,2.10,2310.00,USD,US,Modern Trade,confirmed,CUST-US-005,Restocking
+CGM-ORD-011,2026-07-06,SKU-WATER-500ML,Evian 500ml,3000,0.65,1950.00,EUR,FR,E-Commerce,confirmed,CUST-FR-002,Online promo
+CGM-ORD-012,2026-07-06,SKU-CHIPS-200G,Pringles Original 200g,1800,2.40,4320.00,GBP,UK,Modern Trade,confirmed,CUST-UK-002,
+CGM-ORD-013,2026-07-07,SKU-COLA-1L,Coca-Cola 1L,700,1.50,1050.00,USD,CA,Modern Trade,confirmed,CUST-CA-002,
+CGM-ORD-014,2026-07-07,SKU-COFFEE-250G,Nescafe Gold 250g,400,7.50,3000.00,EUR,DE,Wholesale,confirmed,CUST-DE-002,B2B bulk
+CGM-ORD-015,2026-07-08,SKU-SNACK-CHIPS,Lays Classic 150g,2200,1.25,2750.00,USD,US,E-Commerce,confirmed,CUST-US-006,Prime Day prep
+CGM-ORD-016,2026-07-08,SKU-SOAP-100G,Dove Bar Soap 100g,1500,0.95,1425.00,USD,MX,Wholesale,cancelled,CUST-MX-002,Customer cancelled
+CGM-ORD-017,2026-07-09,SKU-CEREAL-400G,Kellogg Cornflakes 400g,600,3.20,1920.00,GBP,UK,Modern Trade,confirmed,CUST-UK-003,
+CGM-ORD-018,2026-07-09,SKU-SHAMPOO-400ML,Head & Shoulders 400ml,500,5.80,2900.00,USD,US,Modern Trade,confirmed,CUST-US-007,
+CGM-ORD-019,2026-07-10,SKU-CHIPS-200G,Pringles Original 200g,1200,2.40,2880.00,EUR,DE,Modern Trade,confirmed,CUST-DE-003,
+CGM-ORD-020,2026-07-10,SKU-COLA-500ML,Coca-Cola 500ml,4000,0.85,3400.00,USD,US,Modern Trade,confirmed,CUST-US-008,Key account order

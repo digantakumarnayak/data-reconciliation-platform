@@ -1,0 +1,66 @@
+client:
+  name: E-Commerce 1-to-1 Order vs Payment Reconciliation
+  id: ecom_payment_001
+  description: "Reconcile internal e-commerce orders 1-to-1 against payment gateway\
+    \ settlements. Auto-discovery infers matching keys, comparison fields, and match\
+    \ types directly from source data.\n [auto-discovered]"
+  version: 1.0.0
+matching_keys:
+- field_group: order_id
+  source1_field: order_id
+  source2_field: order_ref
+  match_type: exact
+  is_primary: true
+  description: Unique identifier for each order
+comparison_fields:
+- field_group: order_date
+  source1_field: order_date
+  source2_field: settlement_date
+  match_type: date
+  severity: high
+  description: Date of order and settlement
+  tolerance: 0.01
+- field_group: customer_email
+  source1_field: customer_email
+  source2_field: payer_email
+  match_type: fuzzy
+  severity: medium
+  description: Customer email addresses
+  tolerance: 0.85
+- field_group: total_amount
+  source1_field: total_amount
+  source2_field: settled_amount
+  match_type: numeric
+  severity: critical
+  description: Total amount of order and settlement
+  tolerance: 0.01
+- field_group: currency
+  source1_field: currency
+  source2_field: currency
+  match_type: exact
+  severity: high
+  description: 'Auto-detected: currency / currency'
+- field_group: fulfillment_status
+  source1_field: fulfillment_status
+  source2_field: settlement_status
+  match_type: exact
+  severity: high
+  description: 'Auto-detected: fulfillment_status / settlement_status'
+matching_strategy:
+  strategy_mode: hierarchical
+  min_confidence_score: 0.85
+  allow_partial_matches: false
+  auto_discover: false
+data_sources:
+  source1:
+    name: Internal Order Management System
+    type: file
+    file_path: test_data/ecommerce_orders.csv
+    enabled: true
+    priority: 1
+  source2:
+    name: Payment Gateway Settlements
+    type: file
+    file_path: test_data/ecommerce_payment_settlements.csv
+    enabled: true
+    priority: 1

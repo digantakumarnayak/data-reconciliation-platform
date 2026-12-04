@@ -1,0 +1,47 @@
+client:
+  name: Case B - Date-Bucketed Summary Client
+  id: case_b_001
+  description: "Reconcile daily aggregated transaction totals against pre-computed\
+    \ daily summary reports. Matching key is the date field (txn_date vs report_date).\n\
+    \ [auto-discovered]"
+  version: 1.0.0
+matching_keys:
+- field_group: composite_date_amount
+  source1_field: txn_date
+  source2_field: txn_date
+  match_type: exact
+  is_primary: false
+  description: Composite date+amount key — auto-corrected from local-ID keys
+  composite_key_fields:
+  - source1_field: txn_date
+    source2_field: txn_date
+    source3_field: null
+  - source1_field: amount
+    source2_field: daily_total
+    source3_field: null
+comparison_fields:
+- field_group: Logical Record ID
+  source1_field: amount
+  source2_field: daily_total
+  match_type: numeric
+  severity: critical
+  description: Amounts should be close to match
+  tolerance: 0.01
+matching_strategy:
+  strategy_mode: composite
+  min_confidence_score: 0.8
+  allow_partial_matches: false
+  auto_discover: false
+data_sources:
+  source1:
+    name: Daily Transactions Aggregated Summary
+    type: file
+    file_path: test_data/case_b_transactions.csv
+    enabled: true
+    priority: 1
+  source2:
+    name: Daily Summary Report
+    type: file
+    file_path: test_data/case_b_transactions_summary.csv
+    enabled: true
+    priority: 2

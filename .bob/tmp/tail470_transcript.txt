@@ -1,0 +1,13 @@
+0s: Then reports that totals and the top discrepancy fields and the resolution agents recommendations
+1s: the every run exports and Accel audit workbook with two sheets and the reconciliation results sheet and has one row per reconciled record and sought size follows are source data and it's columns follow the fields you configure for each source and invest at all run that came to 105 rose
+0s: each row shows the match flag and confidence score match status and key values than the values from each source I'd buy side and finally a discrepancy details column and unattached rows are flagged in rad
+0s: to record one that confidence is 70.83% and because the status reads completed and success and complete and the three systems and the merchant as Amazon and Amazon .Com and Amazon
+1s: the summer a sheet gets the headline view of the run
+0s: all records matched discrepant and the match rate
+0s: it's followed by a breakdown by discrepancy category
+0s: town of mismatches per field and some teams know exactly where to focus
+1s: that jerez the workbook structure and as reported by the run and a column range as follow the fields configured for each source
+0s: Alai at a summary sheet headline figure some
+1s: that clash and the generic data reconciliation platform provides a robust and autonomous and extensible solution for enterprise reconciliation the multi a Jon pipeline fuzzy matching
+0s: a toe discovery workflows are fully validated than ready for production deployment
+0s: thank you for watching the IBM Data Services practice would love to explore how this platform can work with your data

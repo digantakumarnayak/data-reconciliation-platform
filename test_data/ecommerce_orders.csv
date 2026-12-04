@@ -1,0 +1,12 @@
+order_id,customer_email,order_date,total_amount,currency,fulfillment_status
+ORD-2026-001,alice.smith@example.com,2026-02-01,150.00,USD,completed
+ORD-2026-002,bob.jones@example.com,2026-02-01,245.50,USD,completed
+ORD-2026-003,carol.white@example.com,2026-02-02,89.99,USD,completed
+ORD-2026-004,david.brown@example.com,2026-02-02,520.00,USD,completed
+ORD-2026-005,emma.wilson@example.com,2026-02-03,75.25,USD,completed
+ORD-2026-006,frank.miller@example.com,2026-02-03,310.80,USD,completed
+ORD-2026-007,grace.taylor@example.com,2026-02-04,120.00,USD,completed
+ORD-2026-008,henry.clark@example.com,2026-02-04,450.00,USD,completed
+ORD-2026-009,isabella.ross@example.com,2026-02-05,999.00,USD,completed
+ORD-2026-010,jack.evans@example.com,2026-02-05,65.40,USD,completed
+ORD-2026-011,klein.creig@example.com,2026-02-05,645.00,USD,pending

@@ -1,0 +1,12 @@
+voucher_id,user_email,voucher_date,approved_amount,cost_type,business_unit,remarks
+VCH001,johndoe@acme.com,01-06-2026,250,Travel,Engineering,Flight to client site
+VCH002,janesmith@acme.com,01-06-2026,85.5,Meals,Sales,Team lunch
+VCH003,robertjohnson@acme.com,02-06-2026,1200,Equipment,Engineering,Laptop accessories
+VCH004,emilydavis@acme.com,02-06-2026,320,Training,HR,Online course
+VCH005,michaelbrown@acme.com,03-06-2026,95,Meals,Marketing,Client dinner
+VCH006,sarahwilson@acme.com,03-06-2026,450,Travel,Sales,Train tickets
+VCH007,davidmoore@acme.com,04-06-2026,180,Software,Engineering,IDE subscription
+VCH008,lisataylor@acme.com,04-06-2026,60,Meals,HR,Working lunch
+VCH009,jamesanderson@acme.com,05-06-2026,750,Travel,Sales,Hotel stay
+VCH010,marythomas@acme.com,05-06-2026,130,Equipment,Marketing,Webcam
+VCH010,sou.ghosh@acme.com,10-06-2026,890,Equipment,Marketing,Webcam

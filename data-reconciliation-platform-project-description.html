@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Data Reconciliation Platform - Project Description</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #fff; }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 32px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 32px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #e5e7eb; }
+  h3 { font-size: 13px; font-weight: 700; margin: 18px 0 6px; color: #1f2328; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  code { font-family: "Consolas", "Courier New", monospace; font-size: 12px; background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 3px; padding: 1px 5px; }
+  pre { font-family: "Consolas", "Courier New", monospace; font-size: 12px; background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 4px; padding: 12px 14px; overflow-x: auto; margin-bottom: 12px; line-height: 1.5; }
+  pre .cm { color: #57606a; }
+  pre .kw { color: #0550ae; }
+  pre .st { color: #116329; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
+  th { background: #f7f8fa; text-align: left; padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 600; }
+  td { padding: 6px 10px; border: 1px solid #e5e7eb; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 12px 0; font-size: 13px; }
+  .flow-box { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 4px; padding: 5px 10px; font-weight: 600; }
+  .flow-arrow { color: #57606a; font-size: 16px; }
+  .warn { background: #fff8c5; border-left: 3px solid #d4a017; padding: 8px 12px; border-radius: 0 4px 4px 0; margin-bottom: 12px; font-size: 13px; }
+  .tip  { background: #f0fdf4; border-left: 3px solid #16a34a; padding: 8px 12px; border-radius: 0 4px 4px 0; margin-bottom: 12px; font-size: 13px; }
+  .info { background: #eff6ff; border-left: 3px solid #3b82d4; padding: 8px 12px; border-radius: 0 4px 4px 0; margin-bottom: 12px; font-size: 13px; }
+  .agent-card { border: 1px solid #e5e7eb; border-radius: 6px; margin-bottom: 14px; overflow: hidden; }
+  .agent-header { background: #f7f8fa; padding: 9px 14px; display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid #e5e7eb; }
+  .agent-header h4 { font-size: 13px; font-weight: 700; margin: 0; }
+  .agent-header .file { font-size: 11px; color: #57606a; font-family: "Consolas", monospace; }
+  .agent-body { padding: 10px 14px; }
+  .agent-body p { font-size: 13px; margin-bottom: 6px; }
+  .agent-body ul { font-size: 13px; margin-bottom: 4px; }
+  .agent-body .label { font-size: 11px; font-weight: 700; color: #57606a; text-transform: uppercase; letter-spacing: 0.04em; margin: 8px 0 3px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; margin-right: 4px; white-space: nowrap; }
+  .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+  .badge-green  { background: #dcfce7; color: #15803d; }
+  .badge-amber  { background: #fef9c3; color: #92400e; }
+  .badge-grey   { background: #f1f5f9; color: #475569; }
+  .badge-purple { background: #ede9fe; color: #6d28d9; }
+  footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 11px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Generic Data Reconciliation Platform</h1>
+  <p class="subtitle">AI-Powered, Config-Driven 2-Way &amp; 3-Way Data Reconciliation Platform &nbsp;|&nbsp; IBM Internal &nbsp;|&nbsp; v1.2</p>
+
+  <h2>1. Overview</h2>
+  <p>The platform reconciles records across <strong>two or three data sources</strong> — detecting discrepancies, dynamically classifying mismatches, and generating AI-assisted fix recommendations. All matching logic, keys, and comparison definitions are specified in declarative YAML config files — enabling rapid onboarding without application code changes.</p>
+  <div class="flow">
+    <div class="flow-box">YAML Config / Auto-Discovery</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Data Adapters</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Matching Engine</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Discrepancy Agent</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Resolution Agent</div>
+  </div>
+
+  <h2>2. How to Run</h2>
+  <p>The unified runner handles all dataset configurations, matching strategies, and source cardinalities:</p>
+  <pre>python backend/scripts/run_reconciliation.py config/&lt;client&gt;.yaml</pre>
+  <table>
+    <tr><th>Config File</th><th>Sources</th><th>Strategy</th><th>Dataset Scenario</th></tr>
+    <tr><td><code>config/my_client.yaml</code></td><td>3</td><td>Hierarchical</td><td>3-way banking transactions (Ledger vs Processor vs Bank)</td></tr>
+    <tr><td><code>config/composite_client.yaml</code></td><td>3</td><td>Composite</td><td>3-way payment systems (Local IDs only, date+amount match)</td></tr>
+    <tr><td><code>config/fuzzy_client.yaml</code></td><td>3</td><td>Fuzzy</td><td>3-way expense claims with email key variants</td></tr>
+    <tr><td><code>config/case_a_implicit_key.yaml</code></td><td>2</td><td>Composite</td><td>2-way transaction logs vs external payment gateway logs</td></tr>
+    <tr><td><code>config/case_b_date_bucketed.yaml</code></td><td>2</td><td>Auto-discover / Composite</td><td>2-way date-bucketed raw transactions (M:1) vs daily summary</td></tr>
+    <tr><td><code>config/case_c_control_totals.yaml</code></td><td>2</td><td>Hierarchical</td><td>2-way control totals validation against operational logs</td></tr>
+  </table>
+  <p>To enable LLM capabilities (schema discovery, resolution advice, and semantic matching):</p>
+  <pre><span class="cm"># Windows PowerShell</span>
+$env:LLM_PROVIDER = "ollama"
+python backend/scripts/run_reconciliation.py config/case_b_date_bucketed.yaml</pre>
+
+  <h2>3. Matching Strategies &amp; Cardinality Support</h2>
+  <h3>Hierarchical Matching</h3>
+  <p>Multi-level fallback matching used when a shared transaction ID or customer reference exists across systems.</p>
+  <table>
+    <tr><th>Priority Level</th><th>Key Type</th><th>Lookup Behavior</th></tr>
+    <tr><td>Level 1 — Primary</td><td>Single field, exact</td><td>e.g. <code>transaction_id = TXN001</code></td></tr>
+    <tr><td>Level 2 — Secondary</td><td>Single field, exact</td><td>e.g. <code>account_number = ACC101</code></td></tr>
+    <tr><td>Level 3 — Composite Fallback</td><td>Multi-field compound join</td><td>e.g. <code>txn_date + amount = 2026-01-01|100.00</code></td></tr>
+  </table>
+
+  <h3>Composite Key Matching</h3>
+  <p>Matches records via compound multi-field combinations (e.g. <code>txn_date</code> + <code>amount</code>) when each source maintains independent internal IDs. Duplicate composite keys are consumed FIFO.</p>
+
+  <h3>Fuzzy Key Matching</h3>
+  <p>Matches records on identifier fields that contain minor formatting, casing, or domain variations (e.g. <code>john.doe@company.com</code> vs <code>johndoe@corp.com</code>) using <code>rapidfuzz.token_set_ratio</code>.</p>
+
+  <h3>Date-Bucketed Aggregation Reconciliation</h3>
+  <p>When reconciling detailed transaction feeds against daily summary reports ($M:1$ relationship on date), the platform automatically aggregates and rolls up raw transaction rows by date (`daily_total`, `transaction_count`, `settled_amount`) prior to reconciliation.</p>
+
+  <h2>4. Field Match Types</h2>
+  <table>
+    <tr><th>Match Type</th><th>Use Case</th><th>Configuration Parameters</th></tr>
+    <tr><td><code>exact</code></td><td>IDs, codes, references</td><td>None</td></tr>
+    <tr><td><code>fuzzy</code></td><td>Names, merchant descriptions, emails</td><td><code>similarity_threshold</code> (0.0 to 1.0)</td></tr>
+    <tr><td><code>numeric</code></td><td>Monetary amounts, quantities, counts</td><td><code>tolerance</code> (e.g. <code>0.01</code>)</td></tr>
+    <tr><td><code>date</code></td><td>Dates and timestamps (ISO/datetime)</td><td>Built-in 24-hour window tolerance</td></tr>
+    <tr><td><code>categorical</code></td><td>Status codes — case-insensitive exact match</td><td>None</td></tr>
+    <tr><td><code>semantic</code></td><td>Free-text concepts with identical meaning</td><td>LLM-powered; falls back to fuzzy (0.60) if LLM offline</td></tr>
+  </table>
+
+  <h2>5. AI Auto-Discovery Mode</h2>
+  <p>When a config has <code>auto_discover: true</code>, the <strong>SchemaDiscoveryAgent</strong> samples source files, queries the LLM to identify matching keys and comparison fields, applies heuristic validations, and outputs a clean <code>_discovered.yaml</code>.</p>
+
+  <h3>Human-in-the-Loop Two-Step Workflow</h3>
+  <div class="info">Auto-discovery stops after generating the discovered YAML file to allow data engineers to verify mappings before executing reconciliation.</div>
+  <div class="flow">
+    <div class="flow-box">Step 1 — Discovery</div><div class="flow-arrow">→</div>
+    <div class="flow-box">LLM Analyses Headers &amp; Samples</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Generates &lt;client&gt;_discovered.yaml</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Awaits Human Review</div>
+  </div>
+  <div class="flow">
+    <div class="flow-box">Step 2 — Reconciliation</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Review &amp; Edit Config</div><div class="flow-arrow">→</div>
+    <div class="flow-box">Run _discovered.yaml directly</div><div class="flow-arrow">→</div>
+    <div class="flow-box">100% Match Execution</div>
+  </div>
+
+  <h3>Auto-Applied Heuristic Corrections</h3>
+  <table>
+    <tr><th>Detection Scenario</th><th>Automated Correction</th></tr>
+    <tr><td>LLM hallucinates missing keys (e.g. non-existent ID in summary source)</td><td><code>_discover_fallback_matching_keys</code> detects overlapping column values (e.g. <code>txn_date</code>)</td></tr>
+    <tr><td>LLM selects local per-system IDs without cross-source overlap</td><td>Replaces with SKU, fuzzy email, or composite date+amount key</td></tr>
+    <tr><td>LLM maps incompatible data types (e.g. text status vs numeric amount)</td><td><code>_validate_comparison_fields</code> drops incompatible pairs automatically</td></tr>
+    <tr><td>2-Source vs 3-Source configurations</td><td>Pydantic models and overlap algorithms dynamically adapt to 2 active sources (null source 3)</td></tr>
+  </table>
+
+  <h2>6. Multi-Agent Architecture</h2>
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>OrchestratorAgent</h4>
+      <span class="file">backend/src/agents/orchestrator_agent.py</span>
+      <span class="badge badge-blue">Coordinator</span>
+    </div>
+    <div class="agent-body">
+      <p>The central workflow coordinator. Manages configuration loading, triggers auto-discovery, builds the matching engine, manages data aggregation, and drives discrepancy analysis and reporting.</p>
+    </div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>SchemaDiscoveryAgent</h4>
+      <span class="file">backend/src/agents/schema_discovery_agent.py</span>
+      <span class="badge badge-purple">LLM-Powered</span>
+      <span class="badge badge-amber">Async</span>
+    </div>
+    <div class="agent-body">
+      <p>Samples source datasets, generates LLM prompts, parses JSON responses, executes value overlap scoring across active sources, and persists discovered configuration files.</p>
+    </div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>ConfigAgent</h4>
+      <span class="file">backend/src/agents/config_agent.py</span>
+      <span class="badge badge-grey">Config</span>
+    </div>
+    <div class="agent-body">
+      <p>Loads, validates, and transforms YAML client files into typed Pydantic <code>ClientConfiguration</code> objects, enforcing fast-failing schema validation.</p>
+    </div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>MatchingAgent &amp; MatchingEngine</h4>
+      <span class="file">backend/src/core/matching_engine.py</span>
+      <span class="badge badge-blue">Core Engine</span>
+    </div>
+    <div class="agent-body">
+      <p>Translates configurations into <code>FieldMapping</code> definitions and executes multi-level, composite, fuzzy, numeric, categorical, and semantic field comparisons with weighted confidence scoring.</p>
+    </div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>DiscrepancyAgent</h4>
+      <span class="file">backend/src/agents/discrepancy_agent.py</span>
+      <span class="badge badge-grey">Classification</span>
+    </div>
+    <div class="agent-body">
+      <p>Dynamically classifies discrepancies based on configured YAML source names (e.g. <code>missing_in_daily_summary</code>, single-field, multi-field mismatches) rather than static indices.</p>
+    </div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>ResolutionAgent</h4>
+      <span class="file">backend/src/agents/resolution_agent.py</span>
+      <span class="badge badge-purple">LLM / Rule-Based</span>
+    </div>
+    <div class="agent-body">
+      <p>Evaluates mismatch patterns and provides concrete, actionable remediation advice (e.g. tolerance adjustment, casing normalization, time window adjustments).</p>
+    </div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-header">
+      <h4>ReportingAgent</h4>
+      <span class="file">backend/src/agents/reporting_agent.py</span>
+      <span class="badge badge-grey">Output</span>
+    </div>
+    <div class="agent-body">
+      <p>Formats console output, per-record breakdown tables, discrepancy summaries, and match rate statistics.</p>
+    </div>
+  </div>
+
+  <h2>7. Dynamic Discrepancy Classification</h2>
+  <p>The platform avoids hardcoded source limits by using dynamic discrepancy generators:</p>
+  <ul>
+    <li><code>DiscrepancyType.missing_for_source(source_name)</code> dynamically formats missing source identifiers (e.g. <code>missing_in_payment_gateway</code>, <code>missing_in_bank_statement</code>).</li>
+    <li><code>Discrepancy.type</code> supports <code>Union[DiscrepancyType, str]</code> with an explicit <code>source_name</code> attribute.</li>
+    <li>Source presence flags support both 2-source (where <code>source3_present is None</code>) and 3-source operations without key errors.</li>
+  </ul>
+
+  <h2>8. Confidence Score Calculation</h2>
+  <p>The record confidence score represents the <strong>mean agreement across all comparison fields</strong> for matched records:</p>
+  <ul>
+    <li><strong>1.0 (100%)</strong> — All compared fields match within specified tolerances.</li>
+    <li><strong>0.0 to 0.99</strong> — Proportional score reflecting field agreement (e.g. amount matched, status differed).</li>
+    <li><strong>0.0 (0%)</strong> — Record is absent from one or more active sources.</li>
+  </ul>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

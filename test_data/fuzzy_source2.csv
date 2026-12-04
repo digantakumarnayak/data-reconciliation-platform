@@ -1,0 +1,12 @@
+claim_ref,staff_email,claim_date,claim_amount,expense_type,dept,description
+CLM001,john.doe@acme.co.uk,01-06-2026,250,Travel,Engineering,Flight to client site
+CLM002,jane.smith@acme.co.uk,01-06-2026,85.5,Meals,Sales,Team lunch
+CLM003,robert.johnson@acme.co.uk,02-06-2026,1200,Equipment,Engineering,Laptop accessories
+CLM004,emily.davis@acme.co.uk,02-06-2026,320,Training,HR,Online course
+CLM005,michael.brown@acme.co.uk,03-06-2026,95,Meals,Marketing,Client dinner
+CLM006,sarah.wilson@acme.co.uk,03-06-2026,450,Travel,Sales,Train tickets
+CLM007,david.moore@acme.co.uk,04-06-2026,180,Software,Engineering,IDE subscription
+CLM008,lisa.taylor@acme.co.uk,04-06-2026,60,Meals,HR,Working lunch
+CLM009,james.anderson@acme.co.uk,05-06-2026,750,Travel,Sales,Hotel stay
+CLM010,mary.thomas@acme.co.uk,05-06-2026,130,Equipment,Marketing,Webcam
+CLM011,nila.mandal@acme.co.uk,09-06-2026,990,Equipment,Marketing,Webcam

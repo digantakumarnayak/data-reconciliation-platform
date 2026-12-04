@@ -1,0 +1,13 @@
+txn_ref,txn_date,amount,status,merchant,account_number,notes
+REF_A1,2026-05-01,150.00,completed,Amazon,ACC301,Online purchase
+REF_A2,2026-05-01,320.50,completed,Walmart,ACC302,In-store purchase
+REF_A3,2026-05-02,89.99,pending,Target,ACC303,Pending clearance
+REF_A4,2026-05-02,1200.00,completed,Apple,ACC304,Device purchase
+REF_A5,2026-05-03,45.75,completed,Nike,ACC305,Apparel order
+REF_A6,2026-05-03,670.00,failed,Sony,ACC306,Payment rejected
+REF_A7,2026-05-04,230.00,completed,Google,ACC307,Cloud subscription
+REF_A8,2026-05-04,510.00,pending,Microsoft,ACC308,Software licence
+REF_A9,2026-05-05,99.00,completed,Netflix,ACC309,Monthly subscription
+REF_A10,2026-05-05,780.00,completed,Samsung,ACC310,Electronics purchase
+REF_A11,2026-05-01,150.00,completed,Amazon,ACC311,Duplicate date+amount - second purchase
+REF_A12,2026-05-01,150.00,completed,Amazon Fresh,ACC312,Duplicate date+amount - third purchase

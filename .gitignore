@@ -1,0 +1,53 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+venv/
+.venv/
+env/
+.env
+.env.*
+*.log
+
+# Uploads & temp files
+uploads/
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+*.tsbuildinfo
+
+# OS
+~$*
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets & client-specific config
+*.key
+*.pem
+config/client.yaml
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Compiled files
+*.so
+*.dll
+
+backend/runtime/
+test_data/OUTPUT/
+*.zip

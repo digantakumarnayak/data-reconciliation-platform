@@ -1,0 +1,14 @@
+# Minimal dependencies for running local reconciliation scripts
+# (test_my_data.py, test_my_data_with_config.py)
+# Install with: pip install -r backend/requirements-scripts.txt
+
+pydantic==2.11.4
+pyyaml==6.0.2
+rapidfuzz==3.12.2
+python-Levenshtein==0.27.3
+python-dateutil==2.9.0.post0
+pandas==2.2.3
+numpy==2.2.5
+
+# LLM (local Ollama)
+ollama==0.4.8

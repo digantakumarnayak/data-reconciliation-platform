@@ -1,0 +1,13 @@
+ledger_ref,entry_date,entry_amount,entry_status,payee,acct_ref,remarks
+LG_C1,2026-05-01,150.00,POSTED,Amazon,ACC301,Reconciled
+LG_C2,2026-05-01,320.50,POSTED,Walmart,ACC302,Reconciled
+LG_C3,2026-05-02,89.99,UNPOSTED,Target,ACC303,Awaiting approval
+LG_C4,2026-05-02,1200.00,POSTED,Apple,ACC304,Reconciled
+LG_C5,2026-05-03,45.75,POSTED,Nike,ACC305,Reconciled
+LG_C6,2026-05-03,670.00,REVERSED,Sony,ACC306,Reversal posted
+LG_C7,2026-05-04,230.00,POSTED,Google,ACC307,Reconciled
+LG_C8,2026-05-04,510.00,UNPOSTED,Microsoft,ACC308,Awaiting approval
+LG_C9,2026-05-05,99.00,POSTED,Netflix,ACC309,Reconciled
+LG_C10,2026-05-05,780.00,POSTED,Samsung,ACC310,Reconciled
+LG_C11,2026-05-01,150.00,POSTED,Amazon,ACC311,Reconciled
+LG_C12,2026-05-01,150.00,POSTED,Amazon Fresh,ACC312,Reconciled

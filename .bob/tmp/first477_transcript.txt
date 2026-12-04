@@ -1,0 +1,55 @@
+1s: I am consulting and as services practice presenting a generic data reconciliation platform
+1s: welcome to the generic data reconciliation platform
+0s: attacks your ads will show how it turns a slow Manual reconciliation process into an automated explainable at audit ready workflow
+1s: on the same business event is recorded in several systems the records rarely agree perfectly new call a name stature and status as are spelled differently
+0s: aims varying amounts can be off by a few sons
+0s: finding us to access by hand is slow and error prone this platform automates at
+1s: the platform reads records from two or three sore systems matches the mob and compares the fields you care about
+0s: every discrepancy is reported with confidence score a category that are recommended fix
+0s: covers two a reconciliation such as an internal ledger against a bank reported at three way reconciliation and such as core banking against a payment gateway at a site file
+1s: TDS that everything is driven by a camel configuration file and TS fields tolerant says and thresholds are all declared in confetti
+0s: sewing a client or data site to be on board it without writing any application code did a day at comes in from CSD files drew pluggable data adapter some database can actors are planned for the next phase
+0s: of reconciliation run to trigger a schedule or on demand from the user interface and every run produces a console report an exile audit work
+1s: jerez how run arcs and first you choose a matching strategy aimed hierarchical matching tries the primary Ide first that a secondary Ide and falls back to a composite key such as day plus amount
+0s: composite matching joins only on a combination of fields
+0s: Alps when each system has its own local reference number
+0s: of fuzzy match at finds the same record on the key is stored slightly different lane for example e-mail addresses with different mains
+1s: wants records are matched each configured field as compared using one of six match types and exact fuzzy numeric with a tolerance date categorical for status fields and Symantec for free taxed with the same meaning
+1s: record at Jiang and discrepancy detection are always role based
+0s: language model is used held that only three play says auto discovery of the configuration and semantic matching at a high rent and fix recommendations
+0s: at a model recommendations fall back to rule based suggestions and auto discovery is a onetime setups	the model drops the configuration a person reviews at at only then is the reconciliation run
+0s: each record as a as matched and missing record and single field mismatch or multi field mismatch
+1s: at a Hud the platform is powered by eight specialized and autonomous agents the schema discovery agent in first game as from raw data and the confetti agent compiles strongly typed paid antic models
+0s: that ad at tears in just records while the orchestrator coordinates the pipeline
+0s: matching and jack executes exact and fuzzy matches the discrepancy agent classifies mismatches
+0s: ile the resolution and reporting agents and generate Kia recommendations that Accel audit workbooks
+1s: now have tightened stat line as the belt and test suite which tracks the core engine before we touch any wheel date at therefore tax and first the data adapter and tax to a file source batches records confirms the record count and reads the scheme at
+0s: second the matching an agenda that takes three records from three systems that name their columns differently and compares them on a keen amount at a status and the action correctly flags the status values completed and success and complete a 5¢ amount difference as discrepancies
+0s: fired fuzzy matching at 85% threshold and Johnson at against john Smyth scores 93% and matches while john Smith against Jane doe scores 34% at is rejected
+0s: forth a numeric tolerance of 1¢ a difference of ½¢ passes and a difference of 50¢ fails and all four suites Katz
+1s: jerez the actual console output from the test suite
+0s: all for tax tabs on the cases that should fail are correctly rejected
+1s: taxed we run at three way hierarchical reconciliation across an internal ledger a payment gateway
+0s: bank statement
+0s: platform reconciles 104 records
+0s: defies 81 merchant named variations
+0s: 77 status mismatches
+0s: that provides a higher education titans and exports of formatted XL report
+1s: at console and configure each at loads the client configuration and all three sources are in jest at the summary a less the top discrepancy fields
+0s: the revelation ancient that Katz remediation advice
+1s: and stat three we demonstrate fuzzy token similarity matching the platform reconciles corporate expense accounts or employee e-mail address is very across to me names
+0s: that matches jaunt at dell at Acme .Com did jadeite dell at Corp .Com with tight confidence and and reports any employee with no counterpart as a missing record
+1s: the console show us each e-mail pair matched at 100%
+0s: overall nine records matched and five are reported as missing records
+1s: thou let's look at a I scheme auto discovery and share the input configuration contains zero predefined key is
+0s: schema discovery agent and stacks and 13 rot transactions and for daily summary ace and at automatically discovers the many at one date rolap relationship
+0s: creates the target configuration that achieves a perfect 100% match rate
+1s: jerez the schema discovery agent at work and as tax both source says the tax the role lab in furs a composite key and saves the generated configuration
+0s: that each daily total than reconciles exactly
+1s: the AR second auto discovery example is a three way reconciliation and configuration has no matching keys and no comparison fields and the core banking system and payment gateway and Accounting System each name their columns differently
+0s: with zero Manual matching the agent outlines the account transaction ID amount and status and eight and march and fields that also picks the match type for each
+0s: sacked for key is numeric with a 1¢ tolerance for amounts and fuzzy at 85% for merchants
+1s: were at a saint to discovered configuration and off 105 records for match folly
+0s: the discrepancy agent flags the merchant and status amount differences with remediation advice and XL report
+1s: that console shows the discovered field matching and saved for reuse
+0s: at a saved configuration than reports that totals the top discrepancy fields and the resolution agents recommendations

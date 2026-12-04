@@ -1,0 +1,51 @@
+# Case B — Date-Bucketed Aggregation Reconciliation (Auto-Discovery)
+#
+# SCENARIO: Source 1 has daily aggregated transaction totals.
+#           Source 2 has pre-computed daily summary report totals.
+#           Matching key is the date field (txn_date vs report_date).
+#
+# No matching_keys and no comparison_fields are defined here.
+# The SchemaDiscoveryAgent will discover the date key and metric fields.
+#
+# Run auto-discovery (requires LLM):
+#   $env:LLM_PROVIDER = "ollama"
+#   python backend/scripts/run_reconciliation.py config/case_b_date_bucketed.yaml
+#
+# Run discovered config:
+#   python backend/scripts/run_reconciliation.py config/case_b_date_bucketed_discovered.yaml
+
+client:
+  name: "Case B - Date-Bucketed Summary Client"
+  id: "case_b_001"
+  description: >
+    Reconcile daily aggregated transaction totals against pre-computed daily
+    summary reports. Matching key is the date field (txn_date vs report_date).
+  version: "1.0.0"
+
+# LLM auto-discovery enabled — SchemaDiscoveryAgent will infer matching_keys and comparison_fields
+matching_strategy:
+  auto_discover: true
+  strategy_mode: "hierarchical"
+  min_confidence_score: 0.80
+
+data_sources:
+  source1:
+    name: "Daily Transactions Aggregated Summary"
+    type: "file"
+    file_path: "test_data/case_b_transactions.csv"
+    enabled: true
+    priority: 1
+
+  source2:
+    name: "Daily Summary Report"
+    type: "file"
+    file_path: "test_data/case_b_transactions_summary.csv"
+    enabled: true
+    priority: 2
+
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 60
+  retry_on_failure: true
+  max_retries: 3

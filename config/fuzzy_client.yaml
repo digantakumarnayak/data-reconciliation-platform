@@ -1,0 +1,121 @@
+# Fuzzy Key Client Reconciliation Configuration
+# Matches records across three expense management systems using
+# fuzzy matching on employee email addresses.
+#
+# The three sources store emails differently:
+#   source1 (HR System):         john.doe@acme.com
+#   source2 (Finance System):    john.doe@acme.co.uk
+#   source3 (Payroll System):    johndoe@acme.com
+#
+# Exact matching would fail — fuzzy key matching finds the right record
+# by scoring similarity and accepting matches above the threshold.
+#
+# Strategy: fuzzy
+#   The reconciliation loop scans all candidates in source2/source3
+#   and selects the one with the highest fuzzy similarity score above
+#   the configured similarity_threshold.
+
+client:
+  name: "Fuzzy Key Client - Expense Reconciliation"
+  id: "fuzzy_client_001"
+  description: "Three-way expense reconciliation matched via fuzzy email key"
+  version: "1.0.0"
+
+# MATCHING KEYS — fuzzy email key only
+matching_keys:
+  - field_group: "employee_email"
+    source1_field: "employee_email"
+    source2_field: "staff_email"
+    source3_field: "user_email"
+    match_type: "fuzzy"
+    is_primary: true
+    similarity_threshold: 0.70        # 70% — handles dot removal and domain suffix changes
+    description: "Employee email — fuzzy matched across HR, Finance, and Payroll systems"
+
+# COMPARISON FIELDS
+comparison_fields:
+  - field_group: "amount"
+    source1_field: "amount"
+    source2_field: "claim_amount"
+    source3_field: "approved_amount"
+    match_type: "numeric"
+    tolerance: 0.01
+    description: "Expense amount"
+    severity: "critical"
+
+  - field_group: "expense_date"
+    source1_field: "expense_date"
+    source2_field: "claim_date"
+    source3_field: "voucher_date"
+    match_type: "date"
+    description: "Expense date"
+    severity: "high"
+
+  - field_group: "category"
+    source1_field: "category"
+    source2_field: "expense_type"
+    source3_field: "cost_type"
+    match_type: "fuzzy"
+    similarity_threshold: 0.80
+    description: "Expense category"
+    severity: "medium"
+
+  - field_group: "department"
+    source1_field: "department"
+    source2_field: "dept"
+    source3_field: "business_unit"
+    match_type: "exact"
+    description: "Department"
+    severity: "low"
+
+# MATCHING STRATEGY
+matching_strategy:
+  strategy_mode: "fuzzy"
+  min_confidence_score: 0.70
+  allow_partial_matches: false
+
+  fuzzy_matching:
+    algorithm: "levenshtein"
+    case_sensitive: false
+    ignore_whitespace: true
+    ignore_special_chars: false       # keep dots and @ for email matching
+
+# DATA SOURCES
+data_sources:
+  source1:
+    name: "HR System"
+    type: "file"
+    file_path: "test_data/fuzzy_source1.csv"
+    enabled: true
+    priority: 1
+
+  source2:
+    name: "Finance System"
+    type: "file"
+    file_path: "test_data/fuzzy_source2.csv"
+    enabled: true
+    priority: 2
+
+  source3:
+    name: "Payroll System"
+    type: "file"
+    file_path: "test_data/fuzzy_source3.csv"
+    enabled: true
+    priority: 3
+
+# EXECUTION SETTINGS
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 120
+  retry_on_failure: true
+  max_retries: 3
+
+# NOTIFICATIONS
+notifications:
+  enabled: true
+  channels:
+    - email
+  thresholds:
+    critical_discrepancies: 5
+    match_rate_below: 0.95

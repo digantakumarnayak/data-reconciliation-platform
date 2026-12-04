@@ -1,0 +1,164 @@
+# Travel vs Bank Reconciliation — Auto-Discovery Config
+#
+# ══════════════════════════════════════════════════════════════════════
+# SCENARIO: No direct matching key exists between sources.
+# ══════════════════════════════════════════════════════════════════════
+#
+# BANK TRANSACTION DATA (source1)
+# ────────────────────────────────────────────────────────────────────
+#   account_number | merchant_name | trans_type | amount | trns_date
+#   ACC-7701       | AIR CANADA    | PURCHASE   | 5000   | 2026-01-10
+#   ACC-7701       | AIR CANADA    | CANCEL     | 2000   | 2026-01-15
+#   ACC-7701       | AIR CANADA    | CANCEL     | 2000   | 2026-01-15
+#   ACC-7701       | AIR CANADA    | CANCEL     | 2000   | 2026-01-15
+#
+#   ONE bank row = sum of ALL ticket amounts for an itinerary.
+#   The bank does NOT know about itn_number or ticket_number.
+#
+# TRAVEL VENDOR DATA (source2)
+# ────────────────────────────────────────────────────────────────────
+#   itn_number | ticket_number | passenger_name | airline | amount | trans_type | trans_date
+#   12345      | 99991         | JOHN SMITH     | AIR CANADA | 1000 | PURCHASE | 2026-01-10
+#   12345      | 99992         | JANE SMITH     | AIR CANADA | 1000 | PURCHASE | 2026-01-10
+#   12345      | 99993         | BOB SMITH      | AIR CANADA | 1000 | PURCHASE | 2026-01-10
+#   12345      | 99994         | ALICE SMITH    | AIR CANADA | 1000 | PURCHASE | 2026-01-10
+#   12345      | 99995         | TOM SMITH      | AIR CANADA | 1000 | PURCHASE | 2026-01-10
+#
+#   FIVE travel rows @ 1000 each = 5000 → matches bank PURCHASE of 5000.
+#   The travel vendor does NOT know about account_number.
+#
+# WHY THERE IS NO DIRECT MATCHING KEY
+# ────────────────────────────────────────────────────────────────────
+#   ✗  bank has no itn_number or ticket_number
+#   ✗  travel has no account_number
+#   ✗  amounts are at different granularity (1 bank row vs N travel rows)
+#
+# HOW RECONCILIATION WORKS (LLM-guided)
+# ────────────────────────────────────────────────────────────────────
+#   The SchemaDiscoveryAgent will:
+#   1. Sample both source files and inspect columns + values
+#   2. Detect that merchant_name (bank) ↔ airline (travel) share values
+#      like "AIR CANADA", "EMIRATES" — this becomes the grouping bridge
+#   3. Detect that trans_type and trans_date align across sources
+#   4. Detect that bank.amount = SUM(travel.amount) per airline+date+trans_type
+#   5. Recommend grouping travel rows by (airline, trans_type, trans_date)
+#      and summing amount — then matching against bank rows
+#   6. Save the discovered strategy to:
+#      config/travel_bank_recon_discovered.yaml
+#
+# IMPLICIT RECONCILIATION LOGIC (what the LLM should discover):
+#   GROUP BY:  airline + trans_type + trans_date  (travel side)
+#   SUM:       amount                              (travel side)
+#   MATCH ON:  merchant_name ↔ airline
+#              trans_type    ↔ trans_type
+#              trns_date     ↔ trans_date
+#   COMPARE:   bank.amount   ↔ SUM(travel.amount)
+#
+# ══════════════════════════════════════════════════════════════════════
+#
+# Run (requires LLM):
+#   set LLM_PROVIDER=ollama
+#   python backend/scripts/run_reconciliation.py config/travel_bank_recon_discover.yaml
+#
+# After discovery, reuse saved config:
+#   python backend/scripts/run_reconciliation.py config/travel_bank_recon_discovered.yaml
+#
+# ══════════════════════════════════════════════════════════════════════
+
+client:
+  name: "Travel vs Bank Reconciliation"
+  id: "travel_bank_001"
+  description: >
+    Reconcile bank transaction records against travel vendor ticket data.
+    NO direct key exists between sources:
+    - Bank source has one row per merchant transaction (account-level, rolled-up amount)
+    - Travel source has one row per ticket (itinerary-level, individual ticket amount)
+    The LLM discovery agent must detect the implicit link via airline name,
+    transaction type, and date — then reconcile by aggregating ticket amounts
+    against the corresponding bank transaction amount.
+  version: "1.0.0"
+
+# ── No matching keys defined ──────────────────────────────────────────
+# Intentionally empty. The auto-discovery agent will determine:
+#   - Which columns act as the grouping bridge (airline ↔ merchant_name)
+#   - That amounts are at different granularity (1 bank row vs N tickets)
+#   - The correct aggregation strategy (GROUP BY + SUM on travel side)
+matching_keys: []
+
+# ── Auto-discovery enabled ────────────────────────────────────────────
+matching_strategy:
+  auto_discover: true
+  strategy_mode: "hierarchical"
+  min_confidence_score: 0.70
+  allow_partial_matches: true   # expected: some tickets may not match a bank row
+
+# ── Hint fields (guidance for the LLM agent) ─────────────────────────
+# These describe WHAT to reconcile, not HOW to key the records.
+# The agent will use these as hints to understand the reconciliation intent.
+comparison_fields:
+  - field_group: "transaction_amount"
+    source1_field: "amount"           # bank: rolled-up total for the transaction
+    source2_field: "amount"           # travel: individual ticket amount (needs summing)
+    match_type: "numeric"
+    tolerance: 0.01
+    description: >
+      Bank records one amount per merchant transaction.
+      Travel records one amount per ticket.
+      Reconciliation: SUM(travel.amount) grouped by airline+trans_type+date
+      must equal bank.amount for the same merchant+trans_type+date.
+    severity: "critical"
+
+  - field_group: "transaction_type"
+    source1_field: "trans_type"       # bank: PURCHASE / CANCEL
+    source2_field: "trans_type"       # travel: PURCHASE / CANCEL
+    match_type: "categorical"
+    description: >
+      Transaction type (PURCHASE or CANCEL) is present in both sources
+      under the same column name. Used as part of the grouping bridge.
+    severity: "high"
+
+  - field_group: "transaction_date"
+    source1_field: "trns_date"        # bank: transaction date
+    source2_field: "trans_date"       # travel: ticket issuance date (different column name)
+    match_type: "date"
+    description: >
+      Transaction date links bank records to travel tickets.
+      Different column names (trns_date vs trans_date) but same date values.
+    severity: "high"
+
+  - field_group: "airline_merchant"
+    source1_field: "merchant_name"    # bank: AIR CANADA, EMIRATES, etc.
+    source2_field: "airline"          # travel: AIR CANADA, EMIRATES, etc.
+    match_type: "fuzzy"
+    similarity_threshold: 0.85
+    description: >
+      The primary implicit bridge between sources.
+      Bank calls it merchant_name; travel calls it airline.
+      Values are identical or near-identical (e.g. "AIR CANADA" in both).
+      This is the grouping key the LLM agent should use to link sources.
+    severity: "critical"
+
+# ── Data sources ──────────────────────────────────────────────────────
+data_sources:
+  source1:
+    name: "Bank Transaction Database"
+    type: "file"
+    file_path: "test_data/bank_transactions.csv"
+    enabled: true
+    priority: 1     # Bank is authoritative — used for conflict resolution
+
+  source2:
+    name: "Travel Vendor Database"
+    type: "file"
+    file_path: "test_data/travel_vendor.csv"
+    enabled: true
+    priority: 2
+
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 60
+  retry_on_failure: true
+  max_retries: 3
+
+# Made with Bob

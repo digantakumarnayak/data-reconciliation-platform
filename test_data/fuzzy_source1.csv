@@ -1,0 +1,12 @@
+expense_id,employee_email,expense_date,amount,category,department,notes
+EXP001,john.doe@acme.com,01-06-2026,250,Travel,Engineering,Flight to client site
+EXP002,jane.smith@acme.com,01-06-2026,85.5,Meals,Sales,Team lunch
+EXP003,robert.johanson@acme.com,02-06-2026,1200,Equipment,Engineering,Laptop accessories
+EXP004,emily.davis@acme.com,02-06-2026,320,Training,HR,Online course
+EXP005,mich.brown@acme.com,03-06-2026,95,Meals,Marketing,Client dinner
+EXP006,fredrick.wilson@acme.com,03-06-2026,450,Travel,Sales,Train tickets
+EXP007,david.moore@acme.com,04-06-2026,180,Software,Engineering,IDE subscription
+EXP008,lisa.taylor@acme.com,04-06-2026,60,Meals,HR,Working lunch
+EXP009,james.anderson@acme.com,05-06-2026,750,Travel,Sales,Hotel stay
+EXP010,mary.thomas@acme.com,05-06-2026,130,Equipment,Marketing,Webcam
+EXP011,arun.chak@acme.com,07-06-2026,990,Equipment,Marketing,Webcam

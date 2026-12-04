@@ -1,0 +1,75 @@
+client:
+  name: Auto Discovery Client
+  id: auto_discover_001
+  description: LLM-driven schema discovery — no manual field mapping required [auto-discovered]
+  version: 1.0.0
+matching_keys:
+- field_group: account_number
+  source1_field: account_number
+  source2_field: acct_num
+  match_type: exact
+  is_primary: true
+  description: 'Auto-detected: account_number / acct_num / account_ref'
+  source3_field: account_ref
+- field_group: transaction_id
+  source1_field: transaction_id
+  source2_field: txn_id
+  match_type: exact
+  is_primary: false
+  description: Unique transaction ID across all sources
+  source3_field: trans_id
+comparison_fields:
+- field_group: amount
+  source1_field: amount
+  source2_field: transaction_amount
+  match_type: numeric
+  severity: critical
+  description: Amount comparison
+  source3_field: amt
+  tolerance: 0.01
+- field_group: status
+  source1_field: status
+  source2_field: transaction_status
+  match_type: categorical
+  severity: high
+  description: Status comparison
+  source3_field: status_code
+- field_group: txn_date
+  source1_field: txn_date
+  source2_field: transaction_date
+  match_type: date
+  severity: high
+  description: 'Auto-detected: txn_date / transaction_date / trans_date'
+  source3_field: trans_date
+- field_group: merchant
+  source1_field: merchant
+  source2_field: merchant_name
+  match_type: fuzzy
+  severity: low
+  description: 'Auto-detected: merchant / merchant_name / merchant_desc'
+  source3_field: merchant_desc
+  similarity_threshold: 0.85
+matching_strategy:
+  strategy_mode: hierarchical
+  min_confidence_score: 0.8
+  allow_partial_matches: false
+  auto_discover: false
+data_sources:
+  source1:
+    name: Core Banking System
+    type: file
+    file_path: test_data/source1.csv
+    enabled: true
+    priority: 1
+  source2:
+    name: Payment Gateway
+    type: file
+    file_path: test_data/source2.csv
+    enabled: true
+    priority: 2
+  source3:
+    name: Accounting System
+    type: file
+    file_path: test_data/source3.csv
+    enabled: true
+    priority: 3

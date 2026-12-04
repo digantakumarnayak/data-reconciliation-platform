@@ -1,0 +1,31 @@
+File 1
+
+transaction_id	
+txn_date	
+amount	
+status	
+merchant	
+account_number	
+notes
+
+File 2 
+
+txn_id	
+transaction_date	
+transaction_amount	
+transaction_status	
+merchant_name	
+acct_num
+
+File 3
+
+trans_id	
+trans_date	
+amt	
+status_code	
+merchant_desc	
+account_ref	
+remarks
+
+
+

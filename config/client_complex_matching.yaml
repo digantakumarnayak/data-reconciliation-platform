@@ -1,0 +1,226 @@
+# Example: Client with Many Matching Keys
+# Demonstrates unbounded number of matching keys
+
+client:
+  name: "Complex Matching Client"
+  id: "client_complex_001"
+  description: "Example with multiple matching keys for complex scenarios"
+  version: "1.0.0"
+
+# You can define as many matching keys as needed!
+# The system has NO LIMIT on the number of matching keys
+matching_keys:
+  # Primary matching key
+  - field_group: "transaction_id"
+    source1_field: "txn_id"
+    source2_field: "transaction_id"
+    source3_field: "trans_id"
+    match_type: "exact"
+    is_primary: true
+    description: "Primary transaction identifier"
+  
+  # Secondary matching key
+  - field_group: "customer_id"
+    source1_field: "cust_id"
+    source2_field: "customer_id"
+    source3_field: "customer_number"
+    match_type: "exact"
+    is_primary: false
+    description: "Customer identifier"
+  
+  # Tertiary matching key
+  - field_group: "account_number"
+    source1_field: "account_no"
+    source2_field: "account_number"
+    source3_field: "acct_num"
+    match_type: "exact"
+    is_primary: false
+    description: "Account number"
+  
+  # Fourth matching key
+  - field_group: "transaction_date"
+    source1_field: "txn_date"
+    source2_field: "transaction_date"
+    source3_field: "trans_date"
+    match_type: "date"
+    is_primary: false
+    description: "Transaction date"
+  
+  # Fifth matching key
+  - field_group: "branch_code"
+    source1_field: "branch"
+    source2_field: "branch_code"
+    source3_field: "branch_id"
+    match_type: "exact"
+    is_primary: false
+    description: "Branch identifier"
+  
+  # Sixth matching key
+  - field_group: "product_code"
+    source1_field: "product"
+    source2_field: "product_code"
+    source3_field: "prod_code"
+    match_type: "exact"
+    is_primary: false
+    description: "Product code"
+  
+  # Seventh matching key
+  - field_group: "reference_number"
+    source1_field: "ref_no"
+    source2_field: "reference_number"
+    source3_field: "reference"
+    match_type: "fuzzy"
+    similarity_threshold: 0.90
+    is_primary: false
+    description: "Reference number (fuzzy match)"
+  
+  # Eighth matching key
+  - field_group: "merchant_id"
+    source1_field: "merchant"
+    source2_field: "merchant_id"
+    source3_field: "merchant_code"
+    match_type: "exact"
+    is_primary: false
+    description: "Merchant identifier"
+  
+  # Ninth matching key
+  - field_group: "terminal_id"
+    source1_field: "terminal"
+    source2_field: "terminal_id"
+    source3_field: "terminal_number"
+    match_type: "exact"
+    is_primary: false
+    description: "Terminal identifier"
+  
+  # Tenth matching key
+  - field_group: "authorization_code"
+    source1_field: "auth_code"
+    source2_field: "authorization_code"
+    source3_field: "auth_number"
+    match_type: "exact"
+    is_primary: false
+    description: "Authorization code"
+  
+  # You can add as many more as needed!
+  # There is NO LIMIT - add 20, 50, 100 keys if required
+  
+  # Eleventh matching key
+  - field_group: "batch_number"
+    source1_field: "batch_no"
+    source2_field: "batch_number"
+    source3_field: "batch_id"
+    match_type: "exact"
+    is_primary: false
+    description: "Batch number"
+  
+  # Twelfth matching key
+  - field_group: "sequence_number"
+    source1_field: "seq_no"
+    source2_field: "sequence_number"
+    source3_field: "sequence"
+    match_type: "numeric"
+    tolerance: 0
+    is_primary: false
+    description: "Sequence number"
+
+# Comparison fields (also unbounded)
+comparison_fields:
+  - field_group: "amount"
+    source1_field: "amount"
+    source2_field: "transaction_amount"
+    source3_field: "amt"
+    match_type: "numeric"
+    tolerance: 0.01
+    severity: "critical"
+  
+  - field_group: "currency"
+    source1_field: "currency_code"
+    source2_field: "currency"
+    source3_field: "curr"
+    match_type: "categorical"
+    severity: "high"
+  
+  - field_group: "status"
+    source1_field: "status"
+    source2_field: "transaction_status"
+    source3_field: "status_code"
+    match_type: "categorical"
+    severity: "medium"
+  
+  # Add as many comparison fields as needed
+  - field_group: "fee_amount"
+    source1_field: "fee"
+    source2_field: "fee_amount"
+    source3_field: "fees"
+    match_type: "numeric"
+    tolerance: 0.01
+    severity: "medium"
+  
+  - field_group: "tax_amount"
+    source1_field: "tax"
+    source2_field: "tax_amount"
+    source3_field: "taxes"
+    match_type: "numeric"
+    tolerance: 0.01
+    severity: "medium"
+  
+  - field_group: "description"
+    source1_field: "desc"
+    source2_field: "description"
+    source3_field: "transaction_desc"
+    match_type: "fuzzy"
+    similarity_threshold: 0.80
+    severity: "low"
+
+# Matching strategy for multiple keys
+matching_strategy:
+  # hierarchical: Try primary first, then secondary keys
+  # composite: ALL keys must match
+  # weighted: Calculate weighted score across all keys
+  strategy_mode: "hierarchical"
+  
+  min_confidence_score: 0.85
+  allow_partial_matches: false
+  
+  # When using many keys, you can configure weights
+  fuzzy_matching:
+    algorithm: "levenshtein"
+    case_sensitive: false
+    ignore_whitespace: true
+    ignore_special_chars: true
+
+business_rules:
+  - name: "amount_validation"
+    description: "Validate amount consistency"
+    type: "validation"
+    enabled: true
+    condition: "amount > 0"
+    severity: "critical"
+    category: "data_quality"
+    auto_resolve: false
+
+data_sources:
+  source1:
+    name: "Primary System"
+    type: "database"
+    enabled: true
+    priority: 1
+  
+  source2:
+    name: "Secondary System"
+    type: "api"
+    enabled: true
+    priority: 2
+  
+  source3:
+    name: "Tertiary System"
+    type: "database"
+    enabled: true
+    priority: 3
+
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 120
+
+# Made with Bob

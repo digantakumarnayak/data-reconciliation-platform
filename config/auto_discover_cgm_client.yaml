@@ -1,0 +1,36 @@
+# Auto-Discovery — CGM (Consumer Global Market)
+# Three systems: Retail ERP, Distributor Portal, Financial Ledger
+# Each uses completely different field names, status vocabularies, and region labels.
+# The shared key is the SKU code (exact) + customer ID (secondary).
+# LLM should discover: strategy=hierarchical, primary key=SKU+customer, numeric=revenue, categorical=status
+
+client:
+  name: "CGM Consumer Global Market"
+  id: "cgm_auto_discover_001"
+  description: "Auto-discovery for CGM order reconciliation across ERP, Distributor, and Ledger"
+  version: "1.0.0"
+
+matching_strategy:
+  auto_discover: true
+  strategy_mode: "hierarchical"
+  min_confidence_score: 0.75
+
+data_sources:
+  source1:
+    name: "Retail ERP"
+    type: "file"
+    file_path: "test_data/cgm_source1.csv"
+    enabled: true
+    priority: 1
+  source2:
+    name: "Distributor Portal"
+    type: "file"
+    file_path: "test_data/cgm_source2.csv"
+    enabled: true
+    priority: 2
+  source3:
+    name: "Financial Ledger"
+    type: "file"
+    file_path: "test_data/cgm_source3.csv"
+    enabled: true
+    priority: 3

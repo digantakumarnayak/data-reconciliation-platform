@@ -1,0 +1,149 @@
+# My Client Reconciliation Configuration
+# Aligned with test_data/source1.csv, source2.csv, source3.csv
+
+client:
+  name: "My Company Reconciliation"
+  id: "my_client_001"
+  description: "Three-way reconciliation: Core Banking vs Payment Gateway vs Accounting System"
+  version: "1.0.0"
+
+# MATCHING KEYS - How to identify the same record across sources
+matching_keys:
+  # Primary Key - The main identifier
+  - field_group: "transaction_id"
+    source1_field: "transaction_id"       # source1.csv column
+    source2_field: "txn_id"              # source2.csv column
+    source3_field: "trans_id"             # source3.csv column
+    match_type: "exact"
+    is_primary: true
+    description: "Unique transaction identifier"
+
+  # Secondary Key - Backup matching strategy
+  - field_group: "customer_account"
+    source1_field: "account_number"       # source1.csv column
+    source2_field: "acct_num"             # source2.csv column
+    source3_field: "account_ref"          # source3.csv column
+    match_type: "exact"
+    is_primary: false
+    description: "Customer account number"
+
+  # Composite Key - Last-resort fallback: transaction_date + amount joined
+  # Used only when both primary and secondary key lookups fail to find a match
+  # Produces a key like "2026-03-01|399.99" for matching across sources
+  - field_group: "composite_date_amount"
+    source1_field: "transaction_id"       # placeholder field (composite uses field list below)
+    source2_field: "txn_id"
+    source3_field: "trans_id"
+    match_type: "exact"
+    is_primary: false
+    description: "Composite fallback: transaction_date + amount"
+    composite_key_fields:
+      - source1_field: "txn_date"
+        source2_field: "transaction_date"
+        source3_field: "trans_date"
+      - source1_field: "amount"
+        source2_field: "transaction_amount"
+        source3_field: "amt"
+
+# COMPARISON FIELDS - What to compare once records are matched
+comparison_fields:
+  # Amount Field
+  - field_group: "amount"
+    source1_field: "amount"               # source1.csv column
+    source2_field: "transaction_amount"   # source2.csv column
+    source3_field: "amt"                  # source3.csv column
+    match_type: "numeric"
+    tolerance: 0.01                       # Allow 1 cent difference
+    description: "Transaction amount"
+    severity: "critical"
+
+  # Date Field
+  - field_group: "transaction_date"
+    source1_field: "txn_date"             # source1.csv column
+    source2_field: "transaction_date"     # source2.csv column
+    source3_field: "trans_date"           # source3.csv column
+    match_type: "date"
+    description: "Transaction date"
+    severity: "high"
+
+  # Status Field
+  - field_group: "status"
+    source1_field: "status"               # source1.csv column  (completed/pending/failed)
+    source2_field: "transaction_status"   # source2.csv column  (SUCCESS/PENDING/FAILED)
+    source3_field: "status_code"          # source3.csv column  (COMPLETE/PENDING/FAILED)
+    match_type: "categorical"
+    description: "Transaction status"
+    severity: "medium"
+
+  # Merchant Name Field - fuzzy because names differ slightly across systems
+  - field_group: "merchant_name"
+    source1_field: "merchant"             # source1.csv column  (e.g. "Amazon")
+    source2_field: "merchant_name"        # source2.csv column  (e.g. "Amazon.com")
+    source3_field: "merchant_desc"        # source3.csv column  (e.g. "Amazon")
+    match_type: "fuzzy"
+    similarity_threshold: 0.85            # 85% similarity required
+    description: "Merchant name"
+    severity: "low"
+
+  # Transaction Notes Field - semantic because free-text descriptions vary widely
+  # e.g. "Wire transfer - international" vs "SWIFT payment outbound" vs "Cross-border EFT"
+  # RapidFuzz scores these ~20% but they mean the same thing — LLM understands context
+  - field_group: "transaction_notes"
+    source1_field: "notes"                # source1.csv column
+    source2_field: "txn_notes"            # source2.csv column
+    source3_field: "remarks"              # source3.csv column
+    match_type: "semantic"
+    description: "Free-text transaction notes — semantic comparison via LLM"
+    severity: "low"
+
+# MATCHING STRATEGY
+matching_strategy:
+  strategy_mode: "hierarchical"           # Try primary key first, then secondary
+  min_confidence_score: 0.85             # Minimum 85% confidence to match
+  allow_partial_matches: false            # Require all 3 sources
+
+  fuzzy_matching:
+    algorithm: "levenshtein"
+    case_sensitive: false
+    ignore_whitespace: true
+    ignore_special_chars: true
+
+# DATA SOURCES
+data_sources:
+  source1:
+    name: "Core Banking System"
+    type: "file"
+    file_path: "test_data/source1.csv"
+    enabled: true
+    priority: 1                           # Highest priority for conflict resolution
+
+  source2:
+    name: "Payment Gateway"
+    type: "file"
+    file_path: "test_data/source2.csv"
+    enabled: true
+    priority: 2
+
+  source3:
+    name: "Accounting System"
+    type: "file"
+    file_path: "test_data/source3.csv"
+    enabled: true
+    priority: 3
+
+# EXECUTION SETTINGS
+execution:
+  batch_size: 10000
+  max_workers: 4
+  timeout_minutes: 120
+  retry_on_failure: true
+  max_retries: 3
+
+# NOTIFICATIONS
+notifications:
+  enabled: true
+  channels:
+    - email
+  thresholds:
+    critical_discrepancies: 5
+    match_rate_below: 0.95

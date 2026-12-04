@@ -1,0 +1,40 @@
+# ==============================================================================
+# E-Commerce Orders vs Payment Gateway Settlements (1:1 Auto-Discovery)
+# ==============================================================================
+
+client:
+  name: "E-Commerce 1-to-1 Order vs Payment Reconciliation"
+  id: "ecom_payment_001"
+  description: >
+    Reconcile internal e-commerce orders 1-to-1 against payment gateway
+    settlements. Auto-discovery infers matching keys, comparison fields,
+    and match types directly from source data.
+  version: "1.0.0"
+
+# ------------------------------------------------------------------------------
+# Data Sources (2 Sources, 1:1 Record Cardinality)
+# ------------------------------------------------------------------------------
+data_sources:
+  source1:
+    name: "Internal Order Management System"
+    type: "file"
+    file_path: "test_data/ecommerce_orders.csv"
+    enabled: true
+
+  source2:
+    name: "Payment Gateway Settlements"
+    type: "file"
+    file_path: "test_data/ecommerce_payment_settlements.csv"
+    enabled: true
+
+# ------------------------------------------------------------------------------
+# Auto-Discovery Configuration
+# ------------------------------------------------------------------------------
+matching_strategy:
+  auto_discover: true
+  strategy_mode: "hierarchical"
+  min_match_confidence: 0.85
+
+# Matching keys and comparison fields are omitted so the LLM infers them automatically
+matching_keys: []
+comparison_fields: []
